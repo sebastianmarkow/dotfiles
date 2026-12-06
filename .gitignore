@@ -23,3 +23,12 @@ fish/completions/*.gen.fish
 target-install
 
 *.log
+
+# Claude Code: track config only, not runtime state
+claude/*
+!claude/CLAUDE.md
+!claude/settings.json
+!claude/agents/
+!claude/hooks/
+!claude/skills/
+claude/skills/synced/
