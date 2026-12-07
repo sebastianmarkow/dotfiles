@@ -28,6 +28,7 @@ target-install
 claude/*
 !claude/CLAUDE.md
 !claude/settings.json
+!claude/statusline.sh
 !claude/agents/
 !claude/hooks/
 !claude/skills/
