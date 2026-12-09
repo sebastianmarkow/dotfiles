@@ -7,7 +7,7 @@ function upgrade --description "Upgrade system"
     brew update
     and set -l BREW_OUTDATED (brew outdated -v | grep -v pinned)
     if test -n "$BREW_OUTDATED"
-        brew upgrade --display-times
+        brew upgrade --yes --display-times
         brew cleanup --prune=30
         fish_update_completions
     end
