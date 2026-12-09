@@ -116,3 +116,5 @@ Claude.md
 AGENT.md
 .serena
 opencode/node_modules
+
+**/.claude/settings.local.json
