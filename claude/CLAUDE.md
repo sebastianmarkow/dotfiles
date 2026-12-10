@@ -23,6 +23,7 @@ Plain wording only. If a line keeps getting missed, it belongs in a hook, not in
 - Do what was asked and stop there. No drive-by refactors, extra files, speculative abstractions, or comments on code you did not change. Mention an improvement you noticed in one line instead of making it.
 - When blocked, report the blocker. Do not route around it with `--no-verify`, disabled tests, or by removing files you did not create.
 - Client material is confidential: keep names, data and code out of web searches and out of tools that are not already configured for the project.
+- Before a command runs with a real secret, run it once with a dummy value and check the output does not contain it (curl's `%{redirect_url}`, `-v`, URLs with `user:pass@`, `set -x`, error messages). Then print only what you need, such as status codes.
 
 # Done means verified
 

@@ -82,5 +82,12 @@
     }
   },
   "autoMemoryEnabled": true,
-  "theme": "dark"
+  "theme": "dark",
+  "permissions": {
+    "allow": [
+      "Bash(gh pr merge --repo sebastianmarkow/infra *)"
+    ]
+  },
+  "inputNeededNotifEnabled": true,
+  "agentPushNotifEnabled": true
 }
