@@ -72,9 +72,11 @@ $(CONFIGS):
 	@ln -s $(PWD)/$@ $(XDG_CONFIG_HOME)/$@
 
 .PHONY: rbw
-rbw: ## configure rbw (Vaultwarden CLI); set base_url by hand
+rbw: ## configure rbw (Vaultwarden CLI); server URL from env RBW_BASE_URL
 	@rbw config set email sebastian@markow.io
 	@rbw config set pinentry pinentry-mac
+	@if [ -n "$$RBW_BASE_URL" ]; then rbw config set base_url "$$RBW_BASE_URL"; \
+	else echo "RBW_BASE_URL not set; base_url left unchanged"; fi
 
 .PHONY: brew
 brew: ## install Homebrew
