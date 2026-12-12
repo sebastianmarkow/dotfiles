@@ -71,6 +71,11 @@ $(CONFIGS):
 	@rm -rf $(XDG_CONFIG_HOME)/$@
 	@ln -s $(PWD)/$@ $(XDG_CONFIG_HOME)/$@
 
+.PHONY: rbw
+rbw: ## configure rbw (Vaultwarden CLI); set base_url by hand
+	@rbw config set email sebastian@markow.io
+	@rbw config set pinentry pinentry-mac
+
 .PHONY: brew
 brew: ## install Homebrew
 	@sh ./install/brew.sh
