@@ -11,6 +11,7 @@ TAPS=(
 FORMULAS=(
     atuin        # Atuin - shell history with full-text search and stats
     bash         # GNU Bash - shell
+    bitwarden-cli # Bitwarden CLI (bw) - Bitwarden/Vaultwarden vault; bw-unlock/bw-lock in fish
     bob          # bob - Neovim version manager
     btop         # btop++ - resource monitor
     colima       # Colima - container runtime for macOS
@@ -51,11 +52,10 @@ FORMULAS=(
     nmap         # Nmap - network scanner
     nvtop        # nvtop - GPU monitor
     pidof        # pidof - find process ID by name
-    pinentry-mac # pinentry-mac - macOS passphrase dialog
+    pinentry-mac # pinentry-mac - macOS passphrase dialog (GnuPG)
     pipx         # pipx - install and run Python applications in isolated environments
     pstree       # pstree - process tree viewer
     procs        # procs - process viewer (ps replacement)
-    rbw          # rbw - Bitwarden/Vaultwarden CLI
     rename       # rename - batch file renamer
     ripgrep      # ripgrep - fast grep replacement
     rsync        # rsync - file sync and transfer

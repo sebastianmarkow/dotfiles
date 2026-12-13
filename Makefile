@@ -71,12 +71,12 @@ $(CONFIGS):
 	@rm -rf $(XDG_CONFIG_HOME)/$@
 	@ln -s $(PWD)/$@ $(XDG_CONFIG_HOME)/$@
 
-.PHONY: rbw
-rbw: ## configure rbw (Vaultwarden CLI); server URL from env RBW_BASE_URL
-	@rbw config set email sebastian@markow.io
-	@rbw config set pinentry pinentry-mac
-	@if [ -n "$$RBW_BASE_URL" ]; then rbw config set base_url "$$RBW_BASE_URL"; \
-	else echo "RBW_BASE_URL not set; base_url left unchanged"; fi
+.PHONY: bw
+bw: ## configure the Bitwarden CLI (bw) for Vaultwarden; server URL from env BW_SERVER_URL
+	@if [ -z "$$BW_SERVER_URL" ]; then echo "BW_SERVER_URL not set (e.g. https://vault.example.com)"; exit 1; fi
+	@if [ "$$(bw status | jq -r .status)" != unauthenticated ]; then \
+		echo "bw is logged in; server: $$(bw status | jq -r .serverUrl) (bw logout first to change it)"; \
+	else bw config server "$$BW_SERVER_URL" && echo "next: bw login, then bw-unlock (fish)"; fi
 
 .PHONY: brew
 brew: ## install Homebrew
