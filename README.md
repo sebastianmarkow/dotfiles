@@ -29,7 +29,7 @@ Install Targets
 | Target    | Description                        |
 |-----------|------------------------------------|
 | `dotfiles` | Symlink all dotfiles               |
-| `rbw`     | Configure the Vaultwarden CLI      |
+| `bw`      | Configure the Bitwarden CLI for Vaultwarden (then `bw login`, `bw-unlock` in fish) |
 | `base`    | Install base setup (minimal+devops) |
 | `minimal` | Homebrew + dotfiles + Python       |
 | `util`    | Utilities via Homebrew             |
