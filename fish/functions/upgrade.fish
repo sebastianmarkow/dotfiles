@@ -12,7 +12,8 @@ function upgrade --description "Upgrade system"
         fish_update_completions
     end
 
-    brew cu --yes --cleanup --no-brew-update
+    # casks that update themselves or are versioned :latest are skipped without --greedy
+    brew upgrade --cask --greedy --yes
 
     command -s claude >/dev/null; and claude update
     command -s gcloud >/dev/null; and gcloud components update --quiet
