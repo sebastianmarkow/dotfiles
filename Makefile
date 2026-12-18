@@ -35,7 +35,6 @@ CONFIGS=\
 	ghostty		\
 	harlequin	\
 	k9s		\
-	kitty		\
 	lazydocker	\
 	lazygit		\
 	navi		\

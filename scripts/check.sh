@@ -64,7 +64,7 @@ fi
 # --- ghostty -----------------------------------------------------------------
 ghostty_bin=$(command -v ghostty || echo /Applications/Ghostty.app/Contents/MacOS/ghostty)
 if [ -x "$ghostty_bin" ]; then
-    run_quiet "ghostty config valid" "$ghostty_bin" +validate-config --config-file="$repo/ghostty/config"
+    run_quiet "ghostty config valid" "$ghostty_bin" +validate-config --config-file="$repo/ghostty/config.ghostty"
 else
     skip ghostty "not installed"
 fi

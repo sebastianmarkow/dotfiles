@@ -47,15 +47,8 @@ set -gx RIPGREP_CONFIG_PATH $HOME/.ripgreprc
 set -gx POETRY_VIRTUALENVS_IN_PROJECT true
 set -gx ZK_NOTEBOOK_DIR $HOME/Notes
 
-# Kitty
-if set -q KITTY_INSTALLATION_DIR
-    set -g KITTY_SHELL_INTEGRATION enabled
-    source "$KITTY_INSTALLATION_DIR/shell-integration/fish/vendor_conf.d/kitty-shell-integration.fish"
-    set --prepend fish_complete_path "$KITTY_INSTALLATION_DIR/shell-integration/fish/vendor_completions.d"
-end
-
 # Ghostty
-# Ghostty launches tmux (ghostty/config `command`), so it cannot inject the
+# Ghostty launches tmux (ghostty/config.ghostty `command`), so it cannot inject the
 # integration into this shell; source it manually. GHOSTTY_RESOURCES_DIR and
 # GHOSTTY_SHELL_FEATURES are exported even with `shell-integration = none`.
 if set -q GHOSTTY_RESOURCES_DIR
@@ -142,7 +135,7 @@ alias map 'xargs -n1'
 alias near 'rg -C 10'
 alias neogit 'nvim +Neogit +bd1'
 alias repo fzf_repo
-alias ssh 'TERM=xterm-color command ssh'
+alias ssh 'TERM=xterm-256color command ssh'
 alias tree 'command tree -C --dirsfirst | less -FRX'
 alias treed 'command tree -C -d | less -FRX'
 alias upper 'tr a-z A-Z'
