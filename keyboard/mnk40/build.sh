@@ -8,7 +8,7 @@ if [ ! -d "$QMK_DIR" ]; then
 fi
 
 rm -r "${QMK_DIR}/keyboards/mnk40"
-cp -r ./ "${QMK_DIR}/keyboards/mnk40"
+cp -R ./ "${QMK_DIR}/keyboards/mnk40"
 
 pushd "${QMK_DIR}" || exit
 
