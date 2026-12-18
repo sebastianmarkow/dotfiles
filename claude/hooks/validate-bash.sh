@@ -14,8 +14,10 @@ fi
 # paths such as /var/tmp/x or ~/scratch pass.
 RM_TARGET='["'"'"']?(/+|~/*|\$\{?HOME\}?/*)(\*|\.)?["'"'"']?'
 RM_ROOT="(^|[^[:alnum:]_.-])rm([[:space:]]+[^;&|[:space:]]+)*[[:space:]]+${RM_TARGET}([[:space:];&|)\`]|\$)"
-if printf '%s\n' "$COMMAND" | grep -qE -- "$RM_ROOT" \
-  || printf '%s\n' "$COMMAND" | grep -qF -- '--no-preserve-root'; then
+# Here-strings, not pipes: with pipefail, `printf | grep -q` can report a
+# match as a failure when grep exits early, and the guard would fail open.
+if grep -qE -- "$RM_ROOT" <<<"$COMMAND" \
+  || grep -qF -- '--no-preserve-root' <<<"$COMMAND"; then
   echo "Blocked: rm targets the root or home directory" >&2
   exit 2
 fi
@@ -32,7 +34,7 @@ BLOCKED_PATTERNS=(
 )
 
 for pattern in "${BLOCKED_PATTERNS[@]}"; do
-  if echo "$COMMAND" | grep -qF "$pattern"; then
+  if grep -qF -- "$pattern" <<<"$COMMAND"; then
     echo "Blocked: command matches destructive pattern '$pattern'" >&2
     exit 2
   fi

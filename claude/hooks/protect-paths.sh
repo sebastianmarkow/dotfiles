@@ -21,7 +21,8 @@ PROTECTED_PATTERNS=(
 )
 
 for pattern in "${PROTECTED_PATTERNS[@]}"; do
-  if echo "$FILE_PATH" | grep -qE "$pattern"; then
+  # here-string, not a pipe: see validate-bash.sh
+  if grep -qE -- "$pattern" <<<"$FILE_PATH"; then
     echo "Blocked: '$FILE_PATH' matches protected pattern '$pattern'" >&2
     exit 2
   fi
