@@ -90,41 +90,45 @@ bw: ## configure the Bitwarden CLI (bw) for Vaultwarden; server URL from env BW_
 		echo "bw is logged in; server: $$(bw status | jq -r .serverUrl) (bw logout first to change it)"; \
 	else bw config server "$$BW_SERVER_URL" && echo "next: bw login, then bw-unlock (fish)"; fi
 
+# brew bundle installs what a group's Brewfile lists and leaves the rest
+# alone; `upgrade` (fish) does the upgrading.
+BUNDLE=brew bundle install --no-upgrade --file=install/$@.Brewfile
+
 .PHONY: brew
 brew: ## install Homebrew
-	@sh ./install/brew.sh
+	@bash ./install/brew.sh
 
 .PHONY: base
 base: minimal util devops ## install base setup
 
 .PHONY: minimal
 minimal: brew dotfiles python ## install minimal setup
-	@sh ./install/minimal.sh
+	@$(BUNDLE)
 
 .PHONY: util
 util: brew ## install utilities
-	@sh ./install/util.sh
+	@$(BUNDLE)
 
 .PHONY: qmk
-qmk: brew ## install qmk dev chain
-	@sh ./install/qmk.sh
+qmk: brew ## install the QMK CLI (upstream installer, no Homebrew formula); then run `qmk setup`
+	@curl -fsSL https://install.qmk.fm | sh
 
 .PHONY: python
-python: brew ## install Python3 toolchain
-	@sh ./install/python.sh
+python: brew ## install uv (Python versions, tools)
+	@$(BUNDLE)
 
 .PHONY: go
 go: brew ## install Go toolchain
-	@sh ./install/go.sh
+	@$(BUNDLE)
 
 .PHONY: rust
 rust: brew ## install Rust toolchain
-	@sh ./install/rust.sh
+	@$(BUNDLE)
 
 .PHONY: devops
 devops: brew ## install devops toolchain
-	@sh ./install/devops.sh
+	@$(BUNDLE)
 
 .PHONY: data
-data: brew python ## install data science toolchain
-	@sh ./install/data.sh
+data: brew python ## install data science apps (uv tools)
+	@$(BUNDLE)
