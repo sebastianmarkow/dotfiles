@@ -14,7 +14,7 @@ nvim/spell/*.spl
 
 # Fish
 fish/fish*
-!fish/fishfile
+!fish/fish_plugins
 fish/conf.d/*
 !fish/conf.d/dotfiles_staleness.fish
 fish/completions/*.gen.fish

@@ -1,16 +1,12 @@
-# No, no, no!
-status is-interactive; or exit 1
-
-set fish_greeting ''
+# Environment: set for every fish, including `fish -c` and scripts
 
 # Path
 set -gx GOPATH $HOME/Developer/go
 set -gx GOBIN $GOPATH/bin
-set -gx PYENV_ROOT $HOME/.pyenv
 set -gx XDG_CACHE_HOME $HOME/.cache
 set -gx XDG_CONFIG_HOME $HOME/.config
 set -gx XDG_DATA_HOME $HOME/.local/share
-set -gx PATH /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin $HOME/.local/bin $GOBIN $PATH
+set -gx PATH /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin $HOME/.local/bin $HOME/.cargo/bin $GOBIN $PATH
 
 # Base
 set -gx EDITOR nvim
@@ -44,8 +40,12 @@ set -gx XZ_OPT -T0
 set -gx TG_TF_FORWARD_STDOUT true
 set -gx USE_GKE_GCLOUD_AUTH_PLUGIN True
 set -gx RIPGREP_CONFIG_PATH $HOME/.ripgreprc
-set -gx POETRY_VIRTUALENVS_IN_PROJECT true
 set -gx ZK_NOTEBOOK_DIR $HOME/Notes
+
+# No, no, no!
+status is-interactive; or exit 1
+
+set fish_greeting ''
 
 # Ghostty
 # Ghostty launches tmux (ghostty/config.ghostty `command`), so it cannot inject the
@@ -53,40 +53,6 @@ set -gx ZK_NOTEBOOK_DIR $HOME/Notes
 # GHOSTTY_SHELL_FEATURES are exported even with `shell-integration = none`.
 if set -q GHOSTTY_RESOURCES_DIR
     source "$GHOSTTY_RESOURCES_DIR/shell-integration/fish/vendor_conf.d/ghostty-shell-integration.fish"
-end
-
-# Pyenv
-if command -q pyenv
-    # Remove any existing shim entries before prepending to avoid duplicates in nested shells
-    while set pyenv_index (contains -i -- "$PYENV_ROOT/shims" $PATH)
-        set -eg PATH[$pyenv_index]
-    end
-    set -e pyenv_index
-    set -gx PATH "$PYENV_ROOT/shims" $PATH
-    set -gx PYENV_SHELL fish
-
-    # Cache brew --prefix once (it's slow)
-    if not set -q __PYENV_PREFIX
-        set -gx __PYENV_PREFIX (brew --prefix pyenv)
-    end
-
-    # Rehash shims after pip/poetry installs
-    function __pyenv_rehash_on_use --on-event fish_preexec
-        if string match -q "*pip*install*" $argv[1]; or string match -q "*pip*uninstall*" $argv[1]; or string match -q "*poetry*add*" $argv[1]; or string match -q "*poetry*remove*" $argv[1]
-            command pyenv rehash 2>/dev/null
-        end
-    end
-
-    function pyenv
-        set command $argv[1]
-        set -e argv[1]
-        switch "$command"
-            case rehash shell
-                source (pyenv "sh-$command" $argv|psub)
-            case "*"
-                command pyenv "$command" $argv
-        end
-    end
 end
 
 # Opencode
@@ -179,10 +145,6 @@ function __init_interactive --on-event fish_prompt
     __cached_source direnv direnv hook fish
     __cached_source atuin atuin init fish --disable-up-arrow
     __cached_source navi navi widget fish
-
-    if set -q __PYENV_PREFIX
-        source $__PYENV_PREFIX/completions/pyenv.fish
-    end
 
     functions -e __cached_source
 end
