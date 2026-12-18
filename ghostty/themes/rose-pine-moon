@@ -4,8 +4,8 @@
 ## upstream: https://github.com/rose-pine/kitty/blob/main/dist/rose-pine-moon.conf
 ## blurb: All natural pine, faux fur and a bit of soho vibes for the classy minimalist
 ##
-## Mirrors kitty/themes/rose-pine-moon.conf (incl. kitty's cursor and border
-## colors, which differ from the Rose Pine Moon theme bundled with Ghostty).
+## Ported from the upstream palette above. The cursor and split colors differ
+## from the Rose Pine Moon theme bundled with Ghostty, hence the local copy.
 
 foreground = #e0def4
 background = #232136
@@ -15,7 +15,7 @@ selection-background = #44415a
 cursor-color = #56526e
 cursor-text = #e0def4
 
-# kitty active_border_color / inactive_border_color
+# focused split border / dimmed unfocused splits
 split-divider-color = #3e8fb0
 unfocused-split-fill = #44415a
 

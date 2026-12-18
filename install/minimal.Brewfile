@@ -74,4 +74,3 @@ cask "1password-cli"                  # 1Password CLI - password manager CLI
 cask "font-jetbrains-mono-nerd-font"  # JetBrains Mono Nerd Font - coding font with icons
 cask "ghostty"                        # Ghostty - GPU-accelerated terminal with native macOS UI
 cask "hammerspoon"                    # Hammerspoon - macOS automation
-cask "kitty"                          # Kitty - GPU-accelerated terminal
