@@ -51,6 +51,14 @@ help:
 
 dotfiles: $(MAKEDIRS) $(FILES) $(DIRS) $(CONFIGS) ## symlink dotfiles
 
+.PHONY: check
+check: ## lint and validate configs, test `make dotfiles` in a sandbox HOME
+	@FILES="$(FILES)" CONFIGS="$(CONFIGS)" bash scripts/check.sh
+
+.PHONY: doctor
+doctor: ## report link state and Brewfile drift on this machine (read-only)
+	@FILES="$(FILES)" CONFIGS="$(CONFIGS)" XDG_CONFIG_HOME="$(XDG_CONFIG_HOME)" bash scripts/doctor.sh
+
 base: minimal util devops ## install base setup
 
 

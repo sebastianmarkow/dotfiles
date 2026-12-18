@@ -36,7 +36,7 @@ function __dotfiles_staleness_check --on-event fish_prompt
 
     # Local staleness check — compares HEAD vs cached remote tracking branch (no network)
     set -l behind (git -C $repo rev-list HEAD..@{upstream} --count 2>/dev/null)
-    test -n "$behind" -a "$behind" != "0" || return
+    test -n "$behind" -a "$behind" != 0 || return
 
     set_color yellow
     printf "dotfiles: %s commit(s) behind remote\n" $behind
