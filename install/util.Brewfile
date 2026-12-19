@@ -36,7 +36,6 @@ brew "yank"               # yank - copy terminal output to clipboard
 
 cask "aerial"          # Aerial - Apple TV screensavers
 cask "alfred"          # Alfred - macOS launcher and productivity
-cask "arq"             # Arq - backup software
 cask "kopiaui"         # KopiaUI - Kopia desktop app (no config in this repo)
 cask "hazel"           # Hazel - automated file organizer
 cask "monitorcontrol"  # MonitorControl - external display brightness/volume
