@@ -1,28 +1,11 @@
 #!/usr/bin/env bash
+# make brew — install Homebrew (Apple Silicon prefix) if missing, then update it.
+set -euo pipefail
 
-PATH=/usr/local/bin:$PATH
-
-source "${BASH_SOURCE%/*}/lib.sh"
-
-h1 "brew"
-task "install"
-if [ -x "/opt/homebrew/bin/brew" ]; then
-    warn "installed"
+brew=/opt/homebrew/bin/brew
+if [ -x "$brew" ]; then
+    echo "Homebrew: $("$brew" --version | head -1)"
 else
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    if [[ $? != 0 ]]; then
-        error
-        exit 1
-    else
-        success
-    fi
 fi
-
-task "update"
-brew update > /dev/null 2>&1
-if [[ $? != 0 ]]; then
-    error
-    exit 1
-else
-    success
-fi
+"$brew" update >/dev/null

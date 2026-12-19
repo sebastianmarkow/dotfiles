@@ -2,6 +2,9 @@
 # Block destructive bash commands (PreToolUse hook)
 
 set -euo pipefail
+# Only exit 2 blocks the tool call; any other failure (bad JSON, jq missing)
+# would let it through, so fail closed.
+trap 'echo "validate-bash: hook error, blocking" >&2; exit 2' ERR
 
 COMMAND=$(jq -r '.tool_input.command // empty')
 
@@ -14,8 +17,9 @@ fi
 # paths such as /var/tmp/x or ~/scratch pass.
 RM_TARGET='["'"'"']?(/+|~/*|\$\{?HOME\}?/*)(\*|\.)?["'"'"']?'
 RM_ROOT="(^|[^[:alnum:]_.-])rm([[:space:]]+[^;&|[:space:]]+)*[[:space:]]+${RM_TARGET}([[:space:];&|)\`]|\$)"
-if printf '%s\n' "$COMMAND" | grep -qE -- "$RM_ROOT" \
-  || printf '%s\n' "$COMMAND" | grep -qF -- '--no-preserve-root'; then
+# Match in bash itself: a pipe into grep -q (pipefail race), a here-string
+# (temp file) or a grep error would each read as "no match" and fail open.
+if [[ $COMMAND =~ $RM_ROOT ]] || [[ $COMMAND == *--no-preserve-root* ]]; then
   echo "Blocked: rm targets the root or home directory" >&2
   exit 2
 fi
@@ -32,7 +36,7 @@ BLOCKED_PATTERNS=(
 )
 
 for pattern in "${BLOCKED_PATTERNS[@]}"; do
-  if echo "$COMMAND" | grep -qF "$pattern"; then
+  if [[ $COMMAND == *"$pattern"* ]]; then
     echo "Blocked: command matches destructive pattern '$pattern'" >&2
     exit 2
   fi

@@ -17,7 +17,7 @@ function __dotfiles_staleness_check --on-event fish_prompt
     set -l repo $__dotfiles_path
     test -d "$repo/.git" || return
 
-    # Background git fetch — throttled to once per hour
+    # Background git fetch, at most every 12 h
     set -l ts_file $HOME/.cache/fish/dotfiles_fetch_ts
     set -l now (date +%s)
     set -l age 99999
@@ -26,7 +26,6 @@ function __dotfiles_staleness_check --on-event fish_prompt
         set age (math $now - (cat $ts_file))
     end
 
-    # Check every 12h
     if test $age -gt 43200
         mkdir -p $HOME/.cache/fish
         echo $now >$ts_file
@@ -36,7 +35,7 @@ function __dotfiles_staleness_check --on-event fish_prompt
 
     # Local staleness check — compares HEAD vs cached remote tracking branch (no network)
     set -l behind (git -C $repo rev-list HEAD..@{upstream} --count 2>/dev/null)
-    test -n "$behind" -a "$behind" != "0" || return
+    test -n "$behind" -a "$behind" != 0 || return
 
     set_color yellow
     printf "dotfiles: %s commit(s) behind remote\n" $behind
