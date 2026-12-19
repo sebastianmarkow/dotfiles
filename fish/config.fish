@@ -1,12 +1,20 @@
-# Environment: set for every fish, including `fish -c` and scripts
+# Every fish, including `fish -c` and scripts: add what is missing, never
+# override what the caller set (venvs, direnv, `uv run`, nvim's :!).
+set -q GOPATH; or set -gx GOPATH $HOME/Developer/go
+set -q GOBIN; or set -gx GOBIN $GOPATH/bin
+set -q XDG_CACHE_HOME; or set -gx XDG_CACHE_HOME $HOME/.cache
+set -q XDG_CONFIG_HOME; or set -gx XDG_CONFIG_HOME $HOME/.config
+set -q XDG_DATA_HOME; or set -gx XDG_DATA_HOME $HOME/.local/share
+set -l user_paths /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin $HOME/.local/bin $HOME/.cargo/bin $GOBIN
+fish_add_path --global --path --append $user_paths
 
-# Path
-set -gx GOPATH $HOME/Developer/go
-set -gx GOBIN $GOPATH/bin
-set -gx XDG_CACHE_HOME $HOME/.cache
-set -gx XDG_CONFIG_HOME $HOME/.config
-set -gx XDG_DATA_HOME $HOME/.local/share
-set -gx PATH /opt/homebrew/bin /opt/homebrew/sbin /usr/local/bin $HOME/.local/bin $HOME/.cargo/bin $GOBIN $PATH
+# No, no, no!
+status is-interactive; or exit 1
+
+set fish_greeting ''
+
+# Path: interactive shells keep these first, without duplicates
+fish_add_path --global --path --move $user_paths
 
 # Base
 set -gx EDITOR nvim
@@ -42,11 +50,6 @@ set -gx USE_GKE_GCLOUD_AUTH_PLUGIN True
 set -gx RIPGREP_CONFIG_PATH $HOME/.ripgreprc
 set -gx ZK_NOTEBOOK_DIR $HOME/Notes
 
-# No, no, no!
-status is-interactive; or exit 1
-
-set fish_greeting ''
-
 # Ghostty
 # Ghostty launches tmux (ghostty/config.ghostty `command`), so it cannot inject the
 # integration into this shell; source it manually. GHOSTTY_RESOURCES_DIR and
@@ -74,7 +77,7 @@ abbr --add oc opencode
 abbr --add pp pbpaste
 abbr --add rp repo
 abbr --add sl ls
-abbr --add tf terraform
+abbr --add tf tofu
 abbr --add tg terragrunt
 abbr --add up upgrade
 abbr --add v nvim
