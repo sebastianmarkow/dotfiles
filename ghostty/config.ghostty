@@ -44,9 +44,10 @@ window-padding-x = 0
 window-padding-y = 0
 window-padding-balance = false
 window-save-state = always
-# Grid cells, used on first launch or when no saved state exists.
-window-width = 66
-window-height = 19
+# Grid cells for new windows (restored windows keep their saved size).
+# 192x50 fills a 1920x1080 display's visible area at 16pt (cell 10x21 pt).
+window-width = 192
+window-height = 50
 # `hidden` drops the titlebar but keeps the rounded frame, shadow and resize
 # handles (`window-decoration = none` would not).
 macos-titlebar-style = hidden
