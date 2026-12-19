@@ -10,6 +10,9 @@
  *   1.75u | 10 x 1u | 1.25u | 1u
  *   (blocker) 1u 1.25u 1u | 2.25u | 2.75u | 1u 1.25u 1u (blocker)
  *
+ *   LAYOUT has 49 positions: the PCB's split space is 2u | 1u | 2u, and the
+ *   bars sit on the outer two. The middle 1u position is unused (xxxxxxx).
+ *
  * Ideas:
  *   - Left Option  = Alt/Meta in kitty/ghostty (macos_option_as_alt left) -> tmux/nvim M-hjkl.
  *     Right Option = EurKEY level 3 -> umlauts.
@@ -60,7 +63,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSPC,
         CTL_ESC, KC_A,    KC_S,    KC_D,    HM_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,
         SC_LSPO,          KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, SC_RSPC, CW_TOGG,
-                 HS_LEAD, KC_LCMD, KC_ROPT,          SYM_BSP,          NAV_SPC,          KC_RCMD, KC_LOPT, KC_RCTL
+                 HS_LEAD, KC_LCMD, KC_ROPT,          SYM_BSP, xxxxxxx, NAV_SPC,          KC_RCMD, KC_LOPT, KC_RCTL
     ),
 
     /* SYM (hold left bar): the number row, one row lower.
@@ -73,7 +76,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_DEL,
         _______, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSLS,          _______,
         _______,          KC_TILD, KC_PIPE, KC_PLUS, KC_EQL,  EU_EURO, KC_UNDS, KC_MINS, _______, _______, _______, _______, _______,
-                 _______, _______, _______,          _______,          _______,          _______, _______, _______
+                 _______, _______, _______,          _______, _______, _______,          _______, _______, _______
     ),
 
     /* NAV (hold right bar): vim arrows, paging above them, plain mods under the left hand.
@@ -84,7 +87,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______, _______, KC_DEL,
         _______, KC_LCMD, KC_LOPT, KC_LSFT, KC_LCTL, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,          _______,
         _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-                 _______, _______, _______,          _______,          _______,          _______, _______, _______
+                 _______, _______, _______,          _______, _______, _______,          _______, _______, _______
     ),
 
     /* FN (hold both bars)
@@ -96,7 +99,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
         _______, xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_MPLY, KC_MUTE,          _______,
         _______,          xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, QK_BOOT, KC_BRID, KC_BRIU, xxxxxxx, xxxxxxx, xxxxxxx, _______, xxxxxxx,
-                 _______, _______, _______,          _______,          _______,          _______, _______, _______
+                 _______, _______, _______,          _______, _______, _______,          _______, _______, _______
     )
 
 };
@@ -108,7 +111,7 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
     'L',     'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     'R',     'R',     'R',
     '*',     'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     'R',              'R',
     '*',              'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     '*',     'R',
-             '*',     '*',     '*',              '*',              '*',              '*',     '*',     '*'
+             '*',     '*',     '*',              '*',     '*',     '*',              '*',     '*',     '*'
 );
 
 bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record, uint16_t other_keycode, keyrecord_t *other_record) {
