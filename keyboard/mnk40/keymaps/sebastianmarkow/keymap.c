@@ -1,108 +1,141 @@
 #include QMK_KEYBOARD_H
 
-// Inactivce key
+/*
+ * MNK40 (Singa x Monokei Neko) -- macOS + EurKEY, nvim/tmux/Hammerspoon.
+ *
+ * Physical layout (48 keys, HHKB-ish 40%):
+ *
+ *   14 x 1u
+ *   1.25u | 11 x 1u | 1.75u
+ *   1.75u | 10 x 1u | 1.25u | 1u
+ *   (blocker) 1u 1.25u 1u | 2.25u | 2.75u | 1u 1.25u 1u (blocker)
+ *
+ * Ideas:
+ *   - Left Option  = Alt/Meta in kitty/ghostty (macos_option_as_alt left) -> tmux/nvim M-hjkl.
+ *     Right Option = EurKEY level 3 -> umlauts.
+ *     Meta lives on F (hold) for the left hand and on a plain key for the right hand;
+ *     right Option is the key left of the left bar.
+ *   - F is the only tap-hold letter. Every other letter is a plain key, so h/j/k/l
+ *     repeat when held and nothing else on the alphas depends on timing.
+ *   - Left bar hold  = SYM (number row moved down one row, shifted symbols below it).
+ *     Right bar hold = NAV (hjkl arrows, plain mods under the left hand).
+ *     Both bars      = FN  (F-keys, media, bootloader).
+ */
+
+// Inactive key
 #define xxxxxxx KC_NO
 
-// Left-hand home row mods
-// #define HM_A LGUI_T(KC_A)
-#define HM_S LALT_T(KC_S)
-#define HM_D LSFT_T(KC_D)
-#define HM_F LCTL_T(KC_F)
+// The one home row mod: left Alt (terminal Meta) for M-h/j/k/l
+#define HM_F LALT_T(KC_F)
 
-// Right-hand home row mods
-#define HM_J RCTL_T(KC_J)
-#define HM_K RSFT_T(KC_K)
-#define HM_L LALT_T(KC_L)
-// #define HM_SCLN RGUI_T(KC_SCLN)
+// Caps Lock position: tap Esc, hold Ctrl (tmux prefix = this + Space)
+#define CTL_ESC LCTL_T(KC_ESC)
 
-// Tap-hold layer switches
-#define SYM_BSPC LT(SYM, KC_BSPC)
+// Thumbs
+#define SYM_BSP LT(SYM, KC_BSPC)
+#define NAV_SPC LT(NAV, KC_SPC)
+
+// Hammerspoon leader (ctrl+alt) as one key; add Shift / Cmd for the other two leaders
+#define HS_LEAD LCA(KC_NO)
+
+// EurKEY: Option+5
+#define EU_EURO RALT(KC_5)
 
 enum layers {
     BASE = 0,
     SYM,
     NAV,
-};
-
-enum custom_keycodes {
-    GO_ASSN = SAFE_RANGE,
-    SP_TERM,
-};
-
-enum combos {
-    BSPC_AND_RBRC__BSLS,
-    SPC_AND_SYM_BSPC__ESC,
-};
-
-const uint16_t PROGMEM bspc_and_rbcrc_combo[] = {KC_BSPC, KC_RBRC, COMBO_END};
-const uint16_t PROGMEM spc_and_sym_bspc_combo[] = {KC_SPC, SYM_BSPC, COMBO_END};
-
-combo_t key_combos[] = {
-    [BSPC_AND_RBRC__BSLS] = COMBO(bspc_and_rbcrc_combo, KC_BSLS),
-    [SPC_AND_SYM_BSPC__ESC] = COMBO(spc_and_sym_bspc_combo, KC_ESC),
+    FN,
 };
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
+    /* BASE
+     * Tab   Q   W   E   R   T   Y   U   I   O   P   [   ]   Bspc
+     * Esc/Ctl A   S   D  F/⌥L G   H   J   K   L   ;   '      Enter
+     * ⇧ (     Z   X   C   V   B   N   M   ,   .   /   ⇧ )   CapsWord
+     *      HSlead LCmd ROpt  [Bspc/SYM] [Space/NAV]  RCmd LOpt RCtl
+     */
     [BASE] = LAYOUT(
-        QK_GESC, KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSPC,
-        KC_TAB,  KC_A,    HM_S,    HM_D,    HM_F,    KC_G,    KC_H,    HM_J,    HM_K,    HM_L,    KC_SCLN, KC_QUOT,          KC_ENT,
-        SC_LSPO,          KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, SC_RSPC, SP_TERM,
-                 KC_LCTL, KC_LCMD, MO(NAV),          SYM_BSPC,xxxxxxx, KC_SPC,           KC_NO,   KC_ROPT, _______
+        KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSPC,
+        CTL_ESC, KC_A,    KC_S,    KC_D,    HM_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,
+        SC_LSPO,          KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, SC_RSPC, CW_TOGG,
+                 HS_LEAD, KC_LCMD, KC_ROPT,          SYM_BSP,          NAV_SPC,          KC_RCMD, KC_LOPT, KC_RCTL
     ),
 
+    /* SYM (hold left bar): the number row, one row lower.
+     * Home row = Shift+number of the key above it. Bottom row = what is left, by frequency.
+     *  `    1   2   3   4   5   6   7   8   9   0   -   =   Del
+     *  _     !   @   #   $   %   ^   &   *   (   )   \      _
+     *  _       ~   |   +   =   €   _   -   ,   .   /   _    _
+     */
     [SYM] = LAYOUT(
-        _______, KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    _______, _______, _______,
-        _______, KC_EXLM, KC_MINS, KC_PLUS, KC_EQL,  KC_UNDS, _______, KC_COLN, KC_AMPR, _______, _______, _______,          _______,
-        _______,          _______, KC_SLSH, KC_ASTR, GO_ASSN, _______, _______, _______, _______, _______, _______, _______, _______,
-                 _______, _______, _______,          _______, xxxxxxx, _______,          _______, _______, _______
+        KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_DEL,
+        _______, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSLS,          _______,
+        _______,          KC_TILD, KC_PIPE, KC_PLUS, KC_EQL,  EU_EURO, KC_UNDS, KC_MINS, _______, _______, _______, _______, _______,
+                 _______, _______, _______,          _______,          _______,          _______, _______, _______
     ),
 
+    /* NAV (hold right bar): vim arrows, paging above them, plain mods under the left hand.
+     *  _    .   .   .   .   .  Home PgDn PgUp End  .   .   .   Del
+     *  _    Cmd Opt Sft Ctl  .   ←   ↓   ↑   →   .   .      _
+     */
     [NAV] = LAYOUT(
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-        _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,          _______,
+        _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______, _______, KC_DEL,
+        _______, KC_LCMD, KC_LOPT, KC_LSFT, KC_LCTL, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,          _______,
         _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
-                 _______, _______, _______,          _______, xxxxxxx, _______,          _______, _______, _______
+                 _______, _______, _______,          _______,          _______,          _______, _______, _______
+    ),
+
+    /* FN (hold both bars)
+     *  _   F1  F2  F3  F4  F5  F6  F7  F8  F9  F10 F11 F12  _
+     *  _    .   .   .   .   .  Prev Vol- Vol+ Next Play Mute  _
+     *  _      .   .   .   .  Boot Bri- Bri+  .   .   .   _    _
+     */
+    [FN] = LAYOUT(
+        _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
+        _______, xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_MPLY, KC_MUTE,          _______,
+        _______,          xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, QK_BOOT, KC_BRID, KC_BRIU, xxxxxxx, xxxxxxx, xxxxxxx, _______, xxxxxxx,
+                 _______, _______, _______,          _______,          _______,          _______, _______, _______
     )
 
 };
 
+// Chordal Hold: F only becomes Alt when the next key is on the OTHER hand, so
+// same-hand rolls ("fa", "fr", "ft") always type letters. Thumbs, Ctrl/Esc and
+// the Shift keys are exempt ('*'): Ctrl+C works, and F then Shift still gives Alt+Shift.
+const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
+    'L',     'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     'R',     'R',     'R',
+    '*',     'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     'R',              'R',
+    '*',              'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     '*',     'R',
+             '*',     '*',     '*',              '*',              '*',              '*',     '*',     '*'
+);
+
+bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record, uint16_t other_keycode, keyrecord_t *other_record) {
+    // tmux zoom is M-z, and Z is on the same hand as F. "fz" is not a bigram
+    // worth protecting, so allow this one same-hand chord.
+    if (tap_hold_keycode == HM_F && other_keycode == KC_Z) {
+        return true;
+    }
+    return get_chordal_hold_default(tap_hold_record, other_record);
+}
+
+layer_state_t layer_state_set_user(layer_state_t state) {
+    return update_tri_layer_state(state, SYM, NAV, FN);
+}
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
-    if (record->event.pressed) {
-        switch (keycode) {
-        case GO_ASSN:
-            SEND_STRING_DELAY(":=", TAP_CODE_DELAY);
-            return false;
-        }
+    switch (keycode) {
+        case CTL_ESC:
+            // Cmd+Esc (and Cmd+Shift+Esc) -> Cmd+` : cycle windows of the front app.
+            // Cmd+Opt+Esc (Force Quit) is left alone.
+            if (record->tap.count > 0 && (get_mods() & MOD_MASK_GUI) && !(get_mods() & (MOD_MASK_CTRL | MOD_MASK_ALT))) {
+                if (record->event.pressed) {
+                    tap_code(KC_GRV);
+                }
+                return false;
+            }
+            return true;
     }
     return true;
-};
-
-// uint16_t get_tapping_term(uint16_t keycode, keyrecord_t* record) {
-//   switch (keycode) {
-//     // Increase the tapping term a little for slower ring and pinky fingers.
-//     case HM_A:
-//     case HM_SCLN:
-//       return TAPPING_TERM + 15;
-// 
-//     default:
-//       return TAPPING_TERM;
-//   }
-// };
-
-uint16_t get_quick_tap_term(uint16_t keycode, keyrecord_t* record) {
-    // If you quickly hold a tap-hold key after tapping it, the tap action is
-    // repeated. Key repeating is useful e.g. for Vim navigation keys, but can
-    // lead to missed triggers in fast typing. Here, returning 0 means we
-    // instead want to "force hold" and disable key repeating.
-    switch (keycode) {
-        // Repeating is useful for Vim navigation keys.
-        case HM_J:
-        case HM_K:
-        case HM_L:
-            return QUICK_TAP_TERM;  // Enable key repeating.
-        default:
-            return 0;  // Otherwise, force hold and disable key repeating.
-    }
-};
+}
