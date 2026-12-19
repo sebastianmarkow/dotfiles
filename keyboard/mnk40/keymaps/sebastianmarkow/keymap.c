@@ -14,7 +14,7 @@
  *   bars sit on the outer two. The middle 1u position is unused (xxxxxxx).
  *
  * Ideas:
- *   - Left Option  = Alt/Meta in kitty/ghostty (macos_option_as_alt left) -> tmux/nvim M-hjkl.
+ *   - Left Option  = Alt/Meta in Ghostty (macos-option-as-alt = left) -> tmux/nvim M-hjkl.
  *     Right Option = EurKEY level 3 -> umlauts.
  *     Meta lives on F (hold) for the left hand and on a plain key for the right hand;
  *     right Option is the key left of the left bar.
