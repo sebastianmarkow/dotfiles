@@ -22,6 +22,8 @@ require('lazy').setup({
   },
   install = { missing = true, colorscheme = { 'rose-pine-moon' } },
   checker = { enabled = false },
+  -- no plugin needs luarocks (:checkhealth lazy); skip the hererocks setup
+  rocks = { enabled = false },
   change_detection = { enabled = true, notify = false },
   lockfile = vim.fn.stdpath('config') .. '/lazy-lock.json',
   performance = {

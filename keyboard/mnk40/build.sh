@@ -8,10 +8,12 @@ if [ ! -d "$QMK_DIR" ]; then
 fi
 
 rm -r "${QMK_DIR}/keyboards/mnk40"
-cp -r ./ "${QMK_DIR}/keyboards/mnk40"
+cp -R ./ "${QMK_DIR}/keyboards/mnk40"
 
 pushd "${QMK_DIR}" || exit
 
 qmk compile --keyboard mnk40 --keymap sebastianmarkow
+status=$?
 
-popd || exit
+popd >/dev/null || exit
+exit "$status"
