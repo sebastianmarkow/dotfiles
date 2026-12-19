@@ -108,22 +108,45 @@ elif has brew; then
         o=$(brew bundle list --all --file="$b" 2>&1 >/dev/null) || out+="$b: $o"$'\n'
     done
     if [ -z "$out" ]; then pass "Brewfiles parse (${#brewfiles[@]})"; else fail "Brewfiles parse" "$out"; fi
+    # Third-party items (user/tap/name) must carry `trusted: true`: Homebrew
+    # refuses untrusted taps, and `brew bundle list` does not notice.
+    untrusted=$(grep -nE '^(brew|cask) "[^"]+/[^"]+/[^"]+"' "${brewfiles[@]}" | grep -v 'trusted: true')
+    if [ -z "$untrusted" ]; then pass "third-party Brewfile items trusted"; else fail "third-party Brewfile items trusted" "$untrusted"; fi
     # Every core formula/cask must exist and not be deprecated or disabled.
-    # Third-party items (user/tap/name) are skipped: their taps may not be tapped.
-    for kind in brew cask; do
-        flag=--formula
-        [ $kind = cask ] && flag=--cask
-        names=$(grep -hE "^$kind \"[^\"/]+\"" "${brewfiles[@]}" | sed -E 's/^[a-z]+ "([^"]+)".*/\1/')
-        # shellcheck disable=SC2086 # one argument per name
-        if ! json=$(brew info --json=v2 $flag $names 2>&1); then
-            fail "Brewfile $kind names exist" "$(printf '%s\n' "$json" | grep -i error)"
-            continue
-        fi
-        bad=$(printf '%s' "$json" | jq -r '(.formulae + .casks)[] | select(.deprecated or .disabled) | "\(.name // .token): \(.disable_reason // .deprecation_reason)"')
-        if [ -z "$bad" ]; then pass "Brewfile $kind names exist, none disabled ($(printf '%s\n' "$names" | wc -l | tr -d ' '))"; else fail "Brewfile $kind names" "$bad"; fi
-    done
+    # Third-party names are not checked: their taps may not be tapped.
+    if has jq; then
+        for kind in brew cask; do
+            flag=--formula
+            [ $kind = cask ] && flag=--cask
+            names=$(grep -hE "^$kind \"[^\"/]+\"" "${brewfiles[@]}" | sed -E 's/^[a-z]+ "([^"]+)".*/\1/')
+            # shellcheck disable=SC2086 # one argument per name
+            if ! json=$(brew info --json=v2 $flag $names 2>/dev/null); then
+                fail "Brewfile $kind names exist" "$(brew info --json=v2 $flag $names 2>&1 >/dev/null | grep -i error)"
+                continue
+            fi
+            if ! bad=$(jq -r '(.formulae + .casks)[] | select(.deprecated or .disabled) | "\(.name // .token): \(.disable_reason // .deprecation_reason)"' <<<"$json"); then
+                fail "Brewfile $kind names" "could not parse brew info output"
+            elif [ -n "$bad" ]; then
+                fail "Brewfile $kind names" "$bad"
+            else
+                pass "Brewfile $kind names exist, none disabled ($(printf '%s\n' "$names" | wc -l | tr -d ' '))"
+            fi
+        done
+    else
+        skip "Brewfile names" "jq not installed"
+    fi
 else
     skip Brewfiles "brew not installed"
+fi
+
+# --- Makefile on a fresh Mac -------------------------------------------------
+# Recipes must see Homebrew even when the caller's PATH does not have it.
+# (captured first: `make -p | grep -q` races under pipefail, SC2337)
+db=$(env -i /usr/bin/make -s -C "$repo" -pn help 2>/dev/null)
+if [[ $db == *$'\n'"PATH := /opt/homebrew/bin:/opt/homebrew/sbin:"* ]]; then
+    pass "make exports the Homebrew PATH (empty environment)"
+else
+    fail "make exports the Homebrew PATH (empty environment)"
 fi
 
 # --- make dotfiles in a sandbox HOME -----------------------------------------

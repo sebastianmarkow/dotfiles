@@ -67,7 +67,9 @@ if [ ${#brewfiles[@]} -gt 0 ] && command -v brew >/dev/null; then
     echo "Installed but in no Brewfile (brew bundle cleanup, dry run)"
     all=$(mktemp)
     cat "${brewfiles[@]}" >"$all"
-    brew bundle cleanup --file="$all" 2>&1 | sed 's/^/  /'
+    # Without --force, cleanup asks before uninstalling when stdin and stdout are
+    # a terminal; with stdin closed it only lists what it would remove.
+    brew bundle cleanup --file="$all" </dev/null 2>&1 | sed 's/^/  /'
     rm -f "$all"
 fi
 exit 0
