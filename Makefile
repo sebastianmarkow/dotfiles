@@ -109,8 +109,9 @@ util: brew ## install utilities
 	@$(BUNDLE)
 
 .PHONY: qmk
-qmk: brew ## install the QMK CLI (upstream installer, no Homebrew formula); then run `qmk setup`
-	@curl -fsSL https://install.qmk.fm | sh
+qmk: brew python ## install the QMK CLI, toolchains and flash tools (upstream installer); then run `qmk setup`
+	@$(BUNDLE)
+	@curl -fsSL https://install.qmk.fm | SKIP_PACKAGE_MANAGER=1 SKIP_UV=1 sh
 
 .PHONY: python
 python: brew ## install uv (Python versions, tools)
