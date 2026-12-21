@@ -17,7 +17,7 @@
  *   - Left Option  = Alt/Meta in Ghostty (macos-option-as-alt = left) -> tmux/nvim M-hjkl.
  *     Right Option = EurKEY level 3 -> umlauts.
  *     Meta lives on F (hold) for the left hand and on a plain key for the right hand;
- *     right Option is the key left of the left bar.
+ *     right Option is the second key from the left, Cmd sits next to the left bar.
  *   - F is the only tap-hold letter. Every other letter is a plain key, so h/j/k/l
  *     repeat when held and nothing else on the alphas depends on timing.
  *   - Left bar hold  = SYM (number row moved down one row, shifted symbols below it).
@@ -63,17 +63,17 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSPC,
         CTL_ESC, KC_A,    KC_S,    KC_D,    HM_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,
         SC_LSPO,          KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, SC_RSPC, CW_TOGG,
-                 HS_LEAD, KC_LCMD, KC_ROPT,          SYM_BSP, xxxxxxx, NAV_SPC,          KC_RCMD, KC_LOPT, KC_RCTL
+                 HS_LEAD, KC_ROPT, KC_LCMD,          SYM_BSP, xxxxxxx, NAV_SPC,          KC_RCMD, KC_LOPT, KC_RCTL
     ),
 
     /* SYM (hold left bar): the number row, one row lower.
      * Home row = Shift+number of the key above it. Bottom row = what is left, by frequency.
-     *  `    1   2   3   4   5   6   7   8   9   0   -   =   Del
+     *  `    1   2   3   4   5   6   7   8   9   0   -   =   Bspc
      *  _     !   @   #   $   %   ^   &   *   (   )   \      _
      *  _       ~   |   +   =   €   _   -   ,   .   /   _    _
      */
     [SYM] = LAYOUT(
-        KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_DEL,
+        KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,
         _______, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSLS,          _______,
         _______,          KC_TILD, KC_PIPE, KC_PLUS, KC_EQL,  EU_EURO, KC_UNDS, KC_MINS, _______, _______, _______, _______, _______,
                  _______, _______, _______,          _______, _______, _______,          _______, _______, _______
@@ -91,12 +91,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     /* FN (hold both bars)
-     *  _   F1  F2  F3  F4  F5  F6  F7  F8  F9  F10 F11 F12  _
+     *  _   F1  F2  F3  F4  F5  F6  F7  F8  F9  F10 F11 F12  Bspc
      *  _    .   .   .   .   .  Prev Vol- Vol+ Next Play Mute  _
      *  _      .   .   .   .  Boot Bri- Bri+  .   .   .   _    _
      */
     [FN] = LAYOUT(
-        _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  _______,
+        _______, KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,  KC_F12,  KC_BSPC,
         _______, xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_MPLY, KC_MUTE,          _______,
         _______,          xxxxxxx, xxxxxxx, xxxxxxx, xxxxxxx, QK_BOOT, KC_BRID, KC_BRIU, xxxxxxx, xxxxxxx, xxxxxxx, _______, xxxxxxx,
                  _______, _______, _______,          _______, _______, _______,          _______, _______, _______
