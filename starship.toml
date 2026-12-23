@@ -79,18 +79,18 @@ format   = '([ $state($progress_current/$progress_total) ]($style))'
 style    = 'fg:iris bg:overlay'
 
 [git_status]
-disabled   = true
-style      = 'fg:iris bg:overlay'
-format     = '(([]($style fg:hl_low)[$ahead_behind ]($style))([]($style fg:hl_low)[$conflicted$stashed$modified$renamed$deleted$staged$untracked ]($style)))'
 ahead      = '  ${count}'
 behind     = '  ${count}'
 conflicted = '  ${count}'
 deleted    = ' 󰗨 ${count}'
+disabled   = true
 diverged   = '  ${ahead_count}  ${behind_count}'
+format     = '(([]($style fg:hl_low)[$ahead_behind ]($style))([]($style fg:hl_low)[$conflicted$stashed$modified$renamed$deleted$staged$untracked ]($style)))'
 modified   = '  ${count}'
 renamed    = '  ${count}'
 staged     = '  ${count}'
 stashed    = '  ${count}'
+style      = 'fg:iris bg:overlay'
 untracked  = '  ${count}'
 up_to_date = ''
 
@@ -149,7 +149,7 @@ style    = 'fg:base bg:rose'
 
 [time]
 disabled        = false
-format          = '[](inverted $style)[]($style)[ $time UTC ]($style italic)[](inverted $style) '
+format          = '[](inverted $style)[]($style)[ $time UTC]($style italic)[](inverted $style) '
 style           = 'fg:base bg:hl_med'
 time_format     = '%T'
 utc_time_offset = '0'
