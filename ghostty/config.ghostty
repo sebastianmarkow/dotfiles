@@ -64,9 +64,7 @@ bell-features = no-system,no-audio
 macos-option-as-alt = left
 
 # --- App icon ----------------------------------------------------------------
-# Official icon tinted Rosé Pine Moon. custom-style is marked experimental
-# upstream; drop this block if it breaks.
-macos-icon = custom-style
-macos-icon-frame = plastic
-macos-icon-ghost-color = #e0def4
-macos-icon-screen-color = #232136,#393552
+# Dock and app switcher only; Finder keeps the bundled icon. Ghostty documents
+# this as an absolute path.
+macos-icon = custom
+macos-custom-icon = /Users/sklatt/.config/ghostty/ghostty.app.png
