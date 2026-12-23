@@ -21,6 +21,8 @@ font-codepoint-map = U+F054=JetBrainsMonoNL Nerd Font
 # Flip this on if text looks too thin.
 # font-thicken = true
 # Ligatures stay on; use `font-feature = -calt` to drop them.
+# Like `native`, minus the dark fringes around some colour combinations.
+alpha-blending = linear-corrected
 
 # --- Cursor ------------------------------------------------------------------
 # Blinks by default (DEC mode 12 respected); the rate follows macOS. An
@@ -62,6 +64,10 @@ bell-features = no-system,no-audio
 # Left Option stays Alt for M- mappings (tmux/nvim pane nav), right Option
 # composes EurKEY level-3 chars (ä ö ü ß …).
 macos-option-as-alt = left
+
+# --- Updates -----------------------------------------------------------------
+# Notify only; never download or install automatically.
+auto-update = check
 
 # --- App icon ----------------------------------------------------------------
 # Dock and app switcher only; Finder keeps the bundled icon. Ghostty documents
