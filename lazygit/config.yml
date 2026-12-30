@@ -140,27 +140,12 @@ customCommands:
     command: "git commit --fixup={{.SelectedLocalCommit.Sha}}"
     loadingText: "Creating fixup commit..."
 
-  # Autosquash all fixup commits from selected base
-  - key: "<a-s>"
-    context: commits
-    description: "Autosquash fixup commits from selected base"
-    command: "git rebase --interactive --autosquash {{.SelectedLocalCommit.Sha}}^"
-    subprocess: true
-    loadingText: "Autosquashing..."
-
   # Delete all local branches already merged into main
   - key: "D"
     context: localBranches
     description: "Delete all merged local branches"
     command: "git branch --merged main | grep -vE '^\*|^  (main|master)$' | xargs -r git branch -d"
     loadingText: "Removing merged branches..."
-
-  # Safer force push — will fail if remote has diverged unexpectedly
-  - key: "<a-f>"
-    context: localBranches
-    description: "Force push with --force-with-lease"
-    command: "git push --force-with-lease origin {{.SelectedLocalBranch.Name}}"
-    loadingText: "Force pushing with lease..."
 
 keybinding:
   universal:
