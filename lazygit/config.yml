@@ -82,10 +82,9 @@ gui:
   switchToFilesAfterStashApply: true
 
 git:
-  paging:
-    colorArg: always
-    pager: "delta --features=rose-pine-moon --paging=never"
-    externalDiffCommand: ""
+  diffRenderers:
+    - colorArg: always
+      command: "delta --features=rose-pine-moon --paging=never"
   commit:
     signOff: false
     autoWrapCommitMessage: true
@@ -97,7 +96,8 @@ git:
   mainBranches:
     - master
     - main
-  skipHookPrefix: WIP
+  skipHookPrefixes:
+    - WIP
   autoFetch: true
   autoRefresh: true
   fetchAll: true
@@ -144,7 +144,7 @@ customCommands:
   - key: "D"
     context: localBranches
     description: "Delete all merged local branches"
-    command: "git branch --merged main | grep -vE '^\*|^  (main|master)$' | xargs -r git branch -d"
+    command: "git branch --merged main | grep -vE '^\\*|^  (main|master)$' | xargs -r git branch -d"
     loadingText: "Removing merged branches..."
 
 keybinding:
@@ -223,6 +223,7 @@ keybinding:
     increaseRenameSimilarityThreshold: )
     decreaseRenameSimilarityThreshold: (
     openDiffTool: <c-t>
+    newWorktree: w
   status:
     checkForUpdate: u
     recentRepos: <enter>
@@ -261,8 +262,6 @@ keybinding:
     setUpstream: u
     fetchRemote: f
     sortOrder: s
-  worktrees:
-    viewWorktreeOptions: w
   commits:
     squashDown: s
     renameCommit: r
@@ -282,7 +281,7 @@ keybinding:
     markCommitAsBaseForRebase: B
     tagCommit: T
     checkoutCommit: <space>
-    resetCherryPick: <c-R>
+    resetCherryPick: <c-r>
     copyCommitAttributeToClipboard: "y"
     openLogMenu: <c-l>
     openInBrowser: o
