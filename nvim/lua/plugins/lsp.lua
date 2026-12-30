@@ -62,7 +62,8 @@ return {
           map('gd', vim.lsp.buf.definition, 'Goto Definition')
           map('gD', vim.lsp.buf.declaration, 'Goto Declaration')
           map('gi', vim.lsp.buf.implementation, 'Goto Implementation')
-          map('gr', vim.lsp.buf.references, 'Goto References')
+          -- nowait: do not wait for Neovim's own grr, grn, gra
+          vim.keymap.set('n', 'gr', vim.lsp.buf.references, { buffer = ev.buf, nowait = true, desc = 'Goto References' })
           map('K', vim.lsp.buf.hover, 'Hover Documentation')
           map('<leader>lr', vim.lsp.buf.rename, 'Rename')
           map('<leader>la', vim.lsp.buf.code_action, 'Code Action')

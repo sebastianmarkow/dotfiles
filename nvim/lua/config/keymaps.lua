@@ -3,12 +3,13 @@ vim.keymap.set('n', 'q', ':quit<cr>', { desc = 'Exit current window', silent = t
 vim.keymap.set('n', '<leader>q', ':quitall<cr>', { desc = 'Exit neovim', silent = true })
 vim.keymap.set('n', '<leader><s-q>', ':quitall!<cr>', { desc = 'Exit neovim without saving', silent = true })
 vim.keymap.set('n', '<leader>w', ':write<cr>', { desc = 'Write current buffer', silent = true })
-vim.keymap.set('n', '<leader>c', ':close<cr>', { desc = 'Close panel', silent = true })
-vim.keymap.set('n', '<leader>d', ':bd<cr>', { desc = 'Delete current buffer', silent = true })
+vim.keymap.set('n', '<leader>x', ':bd<cr>', { desc = 'Delete current buffer', silent = true })
 
 -- Move to next/prev buffer
 vim.keymap.set('n', '<tab>', ':bnext<cr>', { silent = true })
 vim.keymap.set('n', '<s-tab>', ':bprev<cr>', { silent = true })
+-- <tab> also catches Ctrl+I; give it back to the jump list
+vim.keymap.set('n', '<c-i>', '<c-i>')
 
 -- Set and remove search highlight
 vim.keymap.set('n', '<leader><esc>', ':setlocal nohlsearch<cr>', { desc = 'Remove highlighting', silent = true })
