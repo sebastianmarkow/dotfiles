@@ -3,10 +3,10 @@ return {
     'alexghergh/nvim-tmux-navigation',
     event = 'VeryLazy',
     keys = {
-      { '<M-h>', '<Cmd>NvimTmuxNavigateLeft<CR>' },
-      { '<M-j>', '<Cmd>NvimTmuxNavigateDown<CR>' },
-      { '<M-k>', '<Cmd>NvimTmuxNavigateUp<CR>' },
-      { '<M-l>', '<Cmd>NvimTmuxNavigateRight<CR>' },
+      { '<M-h>', '<Cmd>NvimTmuxNavigateLeft<CR>', mode = { 'n', 'i', 'v', 't' } },
+      { '<M-j>', '<Cmd>NvimTmuxNavigateDown<CR>', mode = { 'n', 'i', 'v', 't' } },
+      { '<M-k>', '<Cmd>NvimTmuxNavigateUp<CR>', mode = { 'n', 'i', 'v', 't' } },
+      { '<M-l>', '<Cmd>NvimTmuxNavigateRight<CR>', mode = { 'n', 'i', 'v', 't' } },
     },
     config = function()
       require('nvim-tmux-navigation').setup({

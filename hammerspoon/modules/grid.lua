@@ -1,7 +1,7 @@
 -- Grid manager with optimizations for latency
 local Grid = {
   margin = { 0, 0 },
-  resolution = { ['3008x1692'] = '6x4', ['2560x1440'] = '6x4', ['1920x1200'] = '6x4', ['1440x900'] = '4x2' },
+  resolution = { ['3008x1692'] = '6x4', ['2560x1440'] = '6x4', ['1920x1200'] = '6x4', ['1920x1080'] = '6x4', ['1440x900'] = '4x2' },
   animationDuration = 0, -- Keep zero for fastest response
   windowCache = {},      -- Cache focused window for better performance
 }
