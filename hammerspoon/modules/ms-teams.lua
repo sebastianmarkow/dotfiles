@@ -18,7 +18,5 @@ function toggleVideo()
   end
 end
 
-local modifiers = { 'ctrl', 'shift' }
-hs.hotkey.bind(modifiers, '7', toggleMute)
-local modifiers = { 'ctrl', 'shift' }
-hs.hotkey.bind(modifiers, '8', toggleVideo)
+hs.hotkey.bind(hs.settings.get('leader'), 'm', toggleMute)
+hs.hotkey.bind(hs.settings.get('leader'), 'v', toggleVideo)
