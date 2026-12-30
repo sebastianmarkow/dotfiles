@@ -20,8 +20,9 @@
  *     right Option is the second key from the left, Cmd sits next to the left bar.
  *   - F is the only tap-hold letter. Every other letter is a plain key, so h/j/k/l
  *     repeat when held and nothing else on the alphas depends on timing.
- *   - Left bar hold  = SYM (number row moved down one row, shifted symbols below it).
- *     Right bar hold = NAV (hjkl arrows, plain mods under the left hand).
+ *   - Left bar  = Space, hold = NAV (hjkl arrows, plain mods under the left hand).
+ *     Right bar = Backspace, hold = SYM (number row moved down one row, shifted symbols
+ *     below it). The frequent symbols sit under the left hand, which is free then.
  *     Both bars      = FN  (F-keys, media, bootloader).
  */
 
@@ -57,35 +58,37 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      * Tab   Q   W   E   R   T   Y   U   I   O   P   [   ]   Bspc
      * Esc/Ctl A   S   D  F/⌥L G   H   J   K   L   ;   '      Enter
      * ⇧ (     Z   X   C   V   B   N   M   ,   .   /   ⇧ )   CapsWord
-     *      HSlead LCmd ROpt  [Bspc/SYM] [Space/NAV]  RCmd LOpt RCtl
+     *      HSlead ROpt LCmd  [Space/NAV] [Bspc/SYM]  RCmd LOpt RCtl
      */
     [BASE] = LAYOUT(
         KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC, KC_RBRC, KC_BSPC,
         CTL_ESC, KC_A,    KC_S,    KC_D,    HM_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,          KC_ENT,
         SC_LSPO,          KC_Z,    KC_X,    KC_C,    KC_V,    KC_B,    KC_N,    KC_M,    KC_COMM, KC_DOT,  KC_SLSH, SC_RSPC, CW_TOGG,
-                 HS_LEAD, KC_ROPT, KC_LCMD,          SYM_BSP, xxxxxxx, NAV_SPC,          KC_RCMD, KC_LOPT, KC_RCTL
+                 HS_LEAD, KC_ROPT, KC_LCMD,          NAV_SPC, xxxxxxx, SYM_BSP,          KC_RCMD, KC_LOPT, KC_RCTL
     ),
 
-    /* SYM (hold left bar): the number row, one row lower.
-     * Home row = Shift+number of the key above it. Bottom row = what is left, by frequency.
+    /* SYM (hold right bar): the number row, one row lower.
+     * Home row = Shift+number of the key above it, except { } under 9 0: ( ) are on the
+     * Shift keys. Bottom row = what is left, the frequent ones under the left hand.
      *  `    1   2   3   4   5   6   7   8   9   0   -   =   Bspc
-     *  _     !   @   #   $   %   ^   &   *   (   )   \      _
-     *  _       ~   |   +   =   €   _   -   ,   .   /   _    _
+     *  _     !   @   #   $   %   ^   &   *   {   }   \      _
+     *  _       ~   |   _   -   =   +   €   ,   .   /   _    _
      */
     [SYM] = LAYOUT(
         KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS, KC_EQL,  KC_BSPC,
-        _______, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LPRN, KC_RPRN, KC_BSLS,          _______,
-        _______,          KC_TILD, KC_PIPE, KC_PLUS, KC_EQL,  EU_EURO, KC_UNDS, KC_MINS, _______, _______, _______, _______, _______,
+        _______, KC_EXLM, KC_AT,   KC_HASH, KC_DLR,  KC_PERC, KC_CIRC, KC_AMPR, KC_ASTR, KC_LCBR, KC_RCBR, KC_BSLS,          _______,
+        _______,          KC_TILD, KC_PIPE, KC_UNDS, KC_MINS, KC_EQL,  KC_PLUS, EU_EURO, _______, _______, _______, _______, _______,
                  _______, _______, _______,          _______, _______, _______,          _______, _______, _______
     ),
 
-    /* NAV (hold right bar): vim arrows, paging above them, plain mods under the left hand.
+    /* NAV (hold left bar): vim arrows, paging above them, plain mods under the left hand.
+     * Opt is on F here too, so F + bar + H is Opt+Left in either order.
      *  _    .   .   .   .   .  Home PgDn PgUp End  .   .   .   Del
-     *  _    Cmd Opt Sft Ctl  .   ←   ↓   ↑   →   .   .      _
+     *  _    Cmd Ctl Sft Opt  .   ←   ↓   ↑   →   .   .      _
      */
     [NAV] = LAYOUT(
         _______, _______, _______, _______, _______, _______, KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______, _______, KC_DEL,
-        _______, KC_LCMD, KC_LOPT, KC_LSFT, KC_LCTL, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,          _______,
+        _______, KC_LCMD, KC_LCTL, KC_LSFT, KC_LOPT, _______, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, _______, _______,          _______,
         _______,          _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
                  _______, _______, _______,          _______, _______, _______,          _______, _______, _______
     ),
@@ -113,15 +116,6 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
     '*',              'L',     'L',     'L',     'L',     'L',     'R',     'R',     'R',     'R',     'R',     '*',     'R',
              '*',     '*',     '*',              '*',     '*',     '*',              '*',     '*',     '*'
 );
-
-bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t *tap_hold_record, uint16_t other_keycode, keyrecord_t *other_record) {
-    // tmux zoom is M-z, and Z is on the same hand as F. "fz" is not a bigram
-    // worth protecting, so allow this one same-hand chord.
-    if (tap_hold_keycode == HM_F && other_keycode == KC_Z) {
-        return true;
-    }
-    return get_chordal_hold_default(tap_hold_record, other_record);
-}
 
 layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, SYM, NAV, FN);
