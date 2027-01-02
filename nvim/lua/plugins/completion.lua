@@ -6,7 +6,8 @@ return {
     keymap = {
       preset = 'default',
       ['<CR>'] = { 'accept', 'fallback' },
-      ['<C-n>'] = { 'select_next', 'fallback' },
+      -- show when the menu is closed (C-Space is the tmux prefix), else next item
+      ['<C-n>'] = { 'show', 'select_next', 'fallback' },
       ['<C-p>'] = { 'select_prev', 'fallback' },
       ['<C-e>'] = { 'hide', 'fallback' },
     },
