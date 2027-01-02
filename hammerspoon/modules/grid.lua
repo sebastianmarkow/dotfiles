@@ -48,6 +48,18 @@ if Grid then
         if win then
           hs.layout.apply({ { nil, win, win:screen(), hs.layout.right50, nil, nil } })
         end
+      end,
+      j = function()
+        local win = Grid:getFocusedWindow()
+        if win then
+          win:moveToUnit({ 0, 0.5, 1, 0.5 })
+        end
+      end,
+      k = function()
+        local win = Grid:getFocusedWindow()
+        if win then
+          win:moveToUnit({ 0, 0, 1, 0.5 })
+        end
       end
     },
     
