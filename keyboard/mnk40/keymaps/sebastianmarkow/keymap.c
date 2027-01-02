@@ -117,6 +117,13 @@ const char chordal_hold_layout[MATRIX_ROWS][MATRIX_COLS] PROGMEM = LAYOUT(
              '*',     '*',     '*',              '*',     '*',     '*',              '*',     '*',     '*'
 );
 
+// Permissive Hold on every tap-hold key but the Space/NAV bar: rolling from Space
+// into the next word (letter pressed and released while Space is still down)
+// types "space + letter". NAV needs the bar held past TAPPING_TERM.
+bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
+    return keycode != NAV_SPC;
+}
+
 layer_state_t layer_state_set_user(layer_state_t state) {
     return update_tri_layer_state(state, SYM, NAV, FN);
 }
