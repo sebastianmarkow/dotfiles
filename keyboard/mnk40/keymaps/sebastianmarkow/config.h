@@ -3,6 +3,8 @@
 // Tap-hold (applies to: F, Ctrl/Esc, and the two thumb bars)
 #define TAPPING_TERM 175
 #define PERMISSIVE_HOLD
+// ...except on the Space/NAV bar (get_permissive_hold in keymap.c)
+#define PERMISSIVE_HOLD_PER_KEY
 
 // Tap, then hold again = hold (never auto-repeat the tap)
 #define QUICK_TAP_TERM 0

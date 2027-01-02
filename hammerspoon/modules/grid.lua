@@ -30,6 +30,17 @@ hs.window.filter.default:subscribe(hs.window.filter.windowCreated, function()
   Grid.windowCache = {}
 end)
 
+-- Focus the nearest window in a direction, skipping windows hidden behind this one
+local function focus(dir)
+  return function()
+    local win = hs.window.frontmostWindow()
+    if win then
+      win['focusWindow' .. dir](win, nil, true)
+      Grid.windowCache = {}
+    end
+  end
+end
+
 if Grid then
   Grid:init()
 
@@ -48,15 +59,27 @@ if Grid then
         if win then
           hs.layout.apply({ { nil, win, win:screen(), hs.layout.right50, nil, nil } })
         end
+      end,
+      j = function()
+        local win = Grid:getFocusedWindow()
+        if win then
+          win:moveToUnit({ 0, 0.5, 1, 0.5 })
+        end
+      end,
+      k = function()
+        local win = Grid:getFocusedWindow()
+        if win then
+          win:moveToUnit({ 0, 0, 1, 0.5 })
+        end
       end
     },
     
     -- Regular leader hotkeys
     [hs.settings.get('leader')] = {
-      h = function() hs.grid.pushWindowLeft() end,
-      l = function() hs.grid.pushWindowRight() end,
-      k = function() hs.grid.pushWindowUp() end,
-      j = function() hs.grid.pushWindowDown() end,
+      h = focus('West'),
+      l = focus('East'),
+      k = focus('North'),
+      j = focus('South'),
       space = function() hs.grid.maximizeWindow() end,
       return_key = function() 
         local win = Grid:getFocusedWindow()
@@ -77,14 +100,6 @@ if Grid then
         end
       end
     },
-    
-    -- Shift leader hotkeys
-    [hs.settings.get('leadershift')] = {
-      h = function() hs.grid.resizeWindowThinner() end,
-      l = function() hs.grid.resizeWindowWider() end,
-      k = function() hs.grid.resizeWindowShorter() end,
-      j = function() hs.grid.resizeWindowTaller() end
-    }
   }
   
   -- Register all hotkeys in a single loop to improve startup time
@@ -94,4 +109,34 @@ if Grid then
       hs.hotkey.bind(modifiers, key, fn)
     end
   end
+
+  -- Window mode: leader + r, then hjkl resize and shift + hjkl move on the grid.
+  -- Esc or Return leaves, and so does 4 s without a key.
+  local mode = hs.hotkey.modal.new(hs.settings.get('leader'), 'r')
+  local hint
+  local idle = hs.timer.delayed.new(4, function() mode:exit() end)
+  function mode:entered()
+    hint = hs.alert.show('Window: hjkl resize · ⇧hjkl move · esc done', true)
+    idle:start()
+  end
+  function mode:exited()
+    idle:stop()
+    if hint then hs.alert.closeSpecific(hint) end
+  end
+  local function step(fn)
+    return function()
+      fn()
+      idle:start()
+    end
+  end
+  local resize = { h = hs.grid.resizeWindowThinner, j = hs.grid.resizeWindowTaller, k = hs.grid.resizeWindowShorter, l = hs.grid.resizeWindowWider }
+  local push = { h = hs.grid.pushWindowLeft, j = hs.grid.pushWindowDown, k = hs.grid.pushWindowUp, l = hs.grid.pushWindowRight }
+  for key, fn in pairs(resize) do
+    mode:bind({}, key, step(fn), nil, step(fn))
+  end
+  for key, fn in pairs(push) do
+    mode:bind({ 'shift' }, key, step(fn), nil, step(fn))
+  end
+  mode:bind({}, 'escape', function() mode:exit() end)
+  mode:bind({}, 'return', function() mode:exit() end)
 end

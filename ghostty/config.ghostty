@@ -64,6 +64,13 @@ bell-features = no-system,no-audio
 # Left Option stays Alt for M- mappings (tmux/nvim pane nav), right Option
 # composes EurKEY level-3 chars (ä ö ü ß …).
 macos-option-as-alt = left
+# Cmd+T, Cmd+D and Cmd+Shift+D would open Ghostty tabs and splits, each
+# attached to the same tmux session (a mirror). Send the tmux prefix (C-Space
+# is NUL) plus c / v / s instead: new window, split side by side, split
+# top/bottom, all in the pane's directory.
+keybind = super+t=text:\x00c
+keybind = super+d=text:\x00v
+keybind = super+shift+d=text:\x00s
 
 # --- Updates -----------------------------------------------------------------
 # Notify only; never download or install automatically.

@@ -6,7 +6,6 @@ end
 -- leader
 hs.settings.set('leader', { 'ctrl', 'alt' })
 hs.settings.set('leadercmd', { 'ctrl', 'alt', 'cmd' })
-hs.settings.set('leadershift', { 'shift', 'ctrl', 'alt' })
 
 -- hostname
 local hostname = hs.host.localizedName()
@@ -33,5 +32,5 @@ require('./modules/grid')
 
 -- Load other modules asynchronously
 loadModuleAsync('caffeinate')
-loadModuleAsync('ms-teams')
 loadModuleAsync('homebrew')
+loadModuleAsync('atlas')

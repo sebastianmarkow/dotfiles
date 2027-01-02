@@ -20,7 +20,7 @@ return {
       desc = 'Debug: Step Into',
     },
     {
-      '<leader>dv',
+      '<leader>dn',
       function() require('dap').step_over() end,
       desc = 'Debug: Step Over',
     },
