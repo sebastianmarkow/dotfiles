@@ -33,6 +33,5 @@ require('./modules/grid')
 
 -- Load other modules asynchronously
 loadModuleAsync('caffeinate')
-loadModuleAsync('ms-teams')
 loadModuleAsync('homebrew')
 loadModuleAsync('atlas')
