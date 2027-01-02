@@ -46,7 +46,7 @@ return {
         vim.keymap.set('n', '<CR>', vim.lsp.buf.definition, opts)
         -- Hover preview of linked note
         vim.keymap.set('n', 'K', vim.lsp.buf.hover, opts)
-        -- Rename note title (updates all backlinks): LSP rename, grn or <leader>lr
+        -- Rename note title (updates all backlinks): LSP rename, grn or <leader>cr
       end,
     })
   end,

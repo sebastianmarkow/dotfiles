@@ -43,7 +43,6 @@ return {
     },
     event = { 'BufReadPre', 'BufNewFile' },
     cmd = 'Mason',
-    keys = { { '<leader>cm', '<cmd>Mason<cr>', desc = 'Mason' } },
     config = function()
       require('mason').setup()
 
@@ -64,11 +63,11 @@ return {
           -- References, implementation, type definition, rename, code action: Neovim's own
           -- grr, gri, grt, grn, gra (no gr/gi here, they would shadow those and vim's gi)
           map('K', vim.lsp.buf.hover, 'Hover Documentation')
-          map('<leader>lr', vim.lsp.buf.rename, 'Rename')
-          map('<leader>la', vim.lsp.buf.code_action, 'Code Action')
+          map('<leader>cr', vim.lsp.buf.rename, 'Rename')
+          map('<leader>ca', vim.lsp.buf.code_action, 'Code Action')
           map('[d', function() vim.diagnostic.jump({ count = -1 }) end, 'Previous Diagnostic')
           map(']d', function() vim.diagnostic.jump({ count = 1 }) end, 'Next Diagnostic')
-          map('<leader>lf', vim.diagnostic.open_float, 'Show Diagnostic Float')
+          map('<leader>cd', vim.diagnostic.open_float, 'Show Diagnostic Float')
         end,
       })
 
